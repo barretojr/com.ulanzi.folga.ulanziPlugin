@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Folga</title>
+  <link rel="stylesheet" href="../libs/css/uspi.css">
+</head>
+<body>
+  <div class="uspi-wrapper">
+    <form id="property-inspector">
+      <div class="uspi-item">
+        <div class="uspi-item-label">Mostrar</div>
+        <select class="uspi-item-value select" id="fixo" name="fixo">
+          <option value="">Menu automático</option>
+          <optgroup label="Resumo">
+            <option value="cpu">CPU (uso e temperatura)</option>
+            <option value="gpu">GPU (uso e temperatura)</option>
+          </optgroup>
+          <optgroup label="Processador">
+            <option value="cpu-temp">Temperatura</option>
+            <option value="cpu-uso">Uso</option>
+            <option value="cpu-watts">Consumo</option>
+            <option value="cpu-mhz">Clock</option>
+          </optgroup>
+          <optgroup label="Placa de vídeo">
+            <option value="gpu-temp">Temperatura</option>
+            <option value="gpu-uso">Uso</option>
+            <option value="gpu-watts">Consumo</option>
+            <option value="gpu-mhz">Clock</option>
+            <option value="vram">Memória de vídeo</option>
+          </optgroup>
+          <optgroup label="Sistema">
+            <option value="ram">RAM</option>
+            <option value="reservada">RAM reservada</option>
+            <option value="discos">Discos</option>
+            <option value="disco-temp">Temperatura do disco</option>
+            <option value="fan">Ventoinha</option>
+            <option value="rede">Rede (último teste de velocidade)</option>
+            <option value="rede-agora">Rede (tráfego agora)</option>
+            <option value="fps">FPS do jogo</option>
+          </optgroup>
+          <optgroup label="Ações">
+            <option value="limpar">Limpeza rápida</option>
+            <option value="grupo">Fechar apps marcados no Folga</option>
+            <option value="painel">Abrir o Folga</option>
+          </optgroup>
+        </select>
+      </div>
+      <p style="margin: 10px 12px; font-size: 12px; color: #a6a6a6; line-height: 1.5">
+        <b>Menu automático:</b> a tecla mostra o próximo item da tela inicial. Escolhendo um item, ela fica nele.<br>
+        Apertar CPU, GPU, RAM, Discos ou Rede transforma as outras teclas no detalhe; a apertada vira o voltar.
+      </p>
+    </form>
+  </div>
+  <script src="../libs/js/constants.js"></script>
+  <script src="../libs/js/eventEmitter.js"></script>
+  <script src="../libs/js/timers.js"></script>
+  <script src="../libs/js/utils.js"></script>
+  <script src="../libs/js/ulanziApi.js"></script>
+  <script src="./inspector.js"></script>
+</body>
+</html>
