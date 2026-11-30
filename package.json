@@ -1,0 +1,9 @@
+{
+  "name": "com.ulanzi.ulanzideck.folga",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "plugin/app.js",
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
