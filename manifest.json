@@ -1,305 +1,40 @@
 {
-  "Version": "1.2.0",
-  "Author": "barretojr",
-  "Name": "Folga",
-  "Description": "Sensores do PC, memória e atalhos do Folga",
-  "Icon": "assets/icon.png",
-  "Category": "Folga",
-  "CategoryIcon": "assets/icon.png",
-  "CodePath": "plugin/app.js",
-  "Type": "JavaScript",
-  "PrivateAPI": true,
-  "SupportedInMultiActions": false,
-  "UUID": "com.ulanzi.ulanzideck.folga",
-  "OS": [
-    {
-      "Platform": "windows",
-      "MinimumVersion": "10"
-    }
-  ],
-  "Software": {
-    "MinVersion": "2.1.4"
-  },
-  "Actions": [
-    {
-      "Name": "Painel Folga (use em várias teclas)",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "Painel Folga",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "Preencha várias teclas: apertar CPU, GPU, RAM ou Discos abre o detalhe, com botão de voltar",
-      "UUID": "com.ulanzi.ulanzideck.folga.deck",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "CPU temperatura",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "CPU temperatura",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "CPU temperatura",
-      "UUID": "com.ulanzi.ulanzideck.folga.cpu-temp",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "CPU uso",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "CPU uso",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "CPU uso",
-      "UUID": "com.ulanzi.ulanzideck.folga.cpu-uso",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "CPU consumo",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "CPU consumo",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "CPU consumo",
-      "UUID": "com.ulanzi.ulanzideck.folga.cpu-watts",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "CPU clock",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "CPU clock",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "CPU clock",
-      "UUID": "com.ulanzi.ulanzideck.folga.cpu-mhz",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "GPU temperatura",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "GPU temperatura",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "GPU temperatura",
-      "UUID": "com.ulanzi.ulanzideck.folga.gpu-temp",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "GPU uso",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "GPU uso",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "GPU uso",
-      "UUID": "com.ulanzi.ulanzideck.folga.gpu-uso",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "GPU consumo",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "GPU consumo",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "GPU consumo",
-      "UUID": "com.ulanzi.ulanzideck.folga.gpu-watts",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "GPU clock",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "GPU clock",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "GPU clock",
-      "UUID": "com.ulanzi.ulanzideck.folga.gpu-mhz",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "VRAM",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "VRAM",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "VRAM",
-      "UUID": "com.ulanzi.ulanzideck.folga.vram",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "RAM",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "RAM",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "RAM",
-      "UUID": "com.ulanzi.ulanzideck.folga.ram",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "RAM reservada",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "RAM reservada",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "RAM reservada",
-      "UUID": "com.ulanzi.ulanzideck.folga.reservada",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "Ventoinha",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "Ventoinha",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "Ventoinha",
-      "UUID": "com.ulanzi.ulanzideck.folga.fan",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "Rede",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "Rede",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "Rede",
-      "UUID": "com.ulanzi.ulanzideck.folga.rede",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "Disco temperatura",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "Disco temperatura",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "Disco temperatura",
-      "UUID": "com.ulanzi.ulanzideck.folga.disco-temp",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "FPS do jogo",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "FPS do jogo",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "FPS do jogo",
-      "UUID": "com.ulanzi.ulanzideck.folga.fps",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "Fechar grupo",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "Fechar grupo",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "Fechar grupo",
-      "UUID": "com.ulanzi.ulanzideck.folga.grupo",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "Abrir o Folga",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "Abrir o Folga",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "Abrir o Folga",
-      "UUID": "com.ulanzi.ulanzideck.folga.painel",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "Discos (aperte para ver cada um)",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "Discos (aperte para ver cada um)",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "Discos (aperte para ver cada um)",
-      "UUID": "com.ulanzi.ulanzideck.folga.discos",
-      "SupportedInMultiActions": false
-    },
-    {
-      "Name": "Limpeza rápida",
-      "Icon": "assets/icon.png",
-      "state": 0,
-      "States": [
-        {
-          "Name": "Limpeza rápida",
-          "Image": "assets/icon.png"
-        }
-      ],
-      "Tooltip": "Limpeza rápida",
-      "UUID": "com.ulanzi.ulanzideck.folga.limpar",
-      "SupportedInMultiActions": false
-    }
-  ]
+    "Version":  "1.3.0",
+    "Author":  "barretojr",
+    "Name":  "Folga",
+    "Description":  "Sensores do PC, memória e atalhos do Folga",
+    "Icon":  "assets/icon.png",
+    "Category":  "Folga",
+    "CategoryIcon":  "assets/icon.png",
+    "CodePath":  "plugin/app.js",
+    "Type":  "JavaScript",
+    "PrivateAPI":  true,
+    "SupportedInMultiActions":  false,
+    "UUID":  "com.ulanzi.ulanzideck.folga",
+    "OS":  [
+               {
+                   "Platform":  "windows",
+                   "MinimumVersion":  "10"
+               }
+           ],
+    "Software":  {
+                     "MinVersion":  "2.1.4"
+                 },
+    "Actions":  [
+                    {
+                        "Name":  "Folga",
+                        "Icon":  "assets/icon.png",
+                        "state":  0,
+                        "States":  [
+                                       {
+                                           "Name":  "Folga",
+                                           "Image":  "assets/icon.png"
+                                       }
+                                   ],
+                        "Tooltip":  "Um menu que se adapta às teclas, ou um item fixo: escolha no painel abaixo do deck",
+                        "UUID":  "com.ulanzi.ulanzideck.folga.deck",
+                        "SupportedInMultiActions":  false,
+                        "PropertyInspectorPath":  "property-inspector/inspector.html"
+                    }
+                ]
 }
