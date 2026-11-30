@@ -3,9 +3,11 @@ import fs from 'fs';
 import http from 'http';
 import path from 'path';
 import UlanzideckApi from '../libs/node/ulanzideckApi.js';
+import { VOLTA_SOZINHO, apertar, arrumar, novoDeck, voltar } from './menu.js';
 
 const $UD = new UlanzideckApi();
-const teclas = new Map(); // context -> { tipo, ativa, ultima, pagina, segura, posicao, item, alvo }
+const teclas = new Map(); // context -> { ativa, posicao, fixo, item, alvo, ultima, segura }
+const deck = novoDeck();
 const API = path.join(process.env.APPDATA || '', 'Folga', 'api.json');
 
 function pedir(metodo, caminho) {
@@ -28,79 +30,20 @@ function pedir(metodo, caminho) {
   });
 }
 
-// ----- Painel Folga: várias teclas iguais viram um menu que muda conforme o aperto -----
-const TELAS = {
-  inicio: ['cpu', 'gpu', 'ram', 'discos', 'fps', 'rede', 'limpar', 'grupo', 'painel'],
-  cpu: ['cpu-temp', 'cpu-uso', 'cpu-watts', 'cpu-mhz', 'fan'],
-  gpu: ['gpu-temp', 'gpu-uso', 'gpu-watts', 'gpu-mhz', 'vram'],
-  ram: ['ram', 'reservada', ...Array.from({ length: 10 }, (_, i) => `app:${i + 1}`)],
-  discos: ['disco:1', 'disco:2', 'disco:3', 'disco:4', 'disco:5', 'disco:6'],
-};
-const CAPA = { cpu: 'cpu-uso', gpu: 'gpu-temp' }; // o que a tecla de entrada mostra
-// Sobrando teclas no início, entram estas leituras (apertar só abre o painel).
-const EXTRAS = ['cpu-temp', 'gpu-uso', 'vram', 'cpu-watts', 'gpu-watts', 'disco-temp', 'fan', 'cpu-mhz', 'gpu-mhz'];
-const VOLTA_SOZINHO = 60000;
-const deck = { tela: 'inicio', pagina: 0, ultimoAperto: 0 };
-
-/** Distribui os itens da tela atual pelas teclas do painel, na ordem de leitura. */
-function arrumar() {
-  const minhas = [...teclas.values()]
-    .filter((t) => t.tipo === 'deck' && t.ativa && !t.fixo)
-    .sort((a, b) => a.posicao[1] - b.posicao[1] || a.posicao[0] - b.posicao[0]);
-  if (!minhas.length) return;
-  const fixas = deck.tela === 'inicio' ? [] : ['voltar'];
-  let vagas = Math.max(1, minhas.length - fixas.length);
-  // No início, completa as teclas que sobrarem para nenhuma ficar vazia.
-  const itens = deck.tela === 'inicio'
-    ? [...TELAS.inicio, ...EXTRAS.slice(0, Math.max(0, vagas - TELAS.inicio.length))]
-    : TELAS[deck.tela];
-  const paginar = itens.length > vagas;
-  if (paginar) vagas = Math.max(1, vagas - 1);
-  if (deck.pagina * vagas >= itens.length) deck.pagina = 0;
-  const lista = [...fixas, ...itens.slice(deck.pagina * vagas, (deck.pagina + 1) * vagas)];
-  while (lista.length < minhas.length - (paginar ? 1 : 0)) lista.push('vazio');
-  if (paginar) lista.push('mais');
-  minhas.forEach((t, i) => {
-    const item = lista[i] || 'vazio';
-    if (t.item !== item) Object.assign(t, { item, alvo: null, ultima: '', segura: 0 });
-  });
-}
-
-function irPara(tela, pagina = 0) {
-  Object.assign(deck, { tela, pagina });
-  for (const t of teclas.values()) if (t.tipo === 'deck' && !t.fixo) Object.assign(t, { item: null, segura: 0 });
-  arrumar();
-  atualizar();
-}
-
-/** Uma tecla com item escolhido se comporta como uma tecla daquele tipo. */
-const efetivo = (t) => (t.tipo === 'deck' && t.fixo ? t.fixo : t.tipo);
-const pedido = (t) => (efetivo(t) === 'deck' ? CAPA[t.item] || t.item : efetivo(t));
-
-function configurar(context, param) {
-  const tecla = teclas.get(context);
-  if (!tecla || tecla.tipo !== 'deck' || typeof param?.fixo !== 'string' || tecla.fixo === param.fixo) return;
-  Object.assign(tecla, { fixo: param.fixo, item: null, alvo: null, ultima: '', segura: 0, pagina: 0 });
-  arrumar();
-  atualizar();
-}
-
 let ocupado = false;
 let repetir = false;
 async function atualizar() {
   if (ocupado) { repetir = true; return; }
   ocupado = true;
   try {
-    const imagens = new Map(); // um pedido por tipo, mesmo com teclas repetidas
+    const imagens = new Map(); // um pedido por item, mesmo com teclas repetidas
     for (const [context, tecla] of teclas) {
-      if (!tecla.ativa || Date.now() < tecla.segura) continue; // mostrando a resposta de um aperto
-      tecla.pagina = 0; // passou o tempo: discos voltam à visão geral
-      const tipo = pedido(tecla);
-      if (!tipo) continue;
-      if (!imagens.has(tipo)) imagens.set(tipo, await pedir('GET', `/tecla?v=${tipo}`));
+      if (!tecla.ativa || !tecla.item || Date.now() < tecla.segura) continue; // mostrando a resposta de um aperto
+      const item = tecla.item;
+      if (!imagens.has(item)) imagens.set(item, await pedir('GET', `/tecla?v=${encodeURIComponent(item)}`));
       // A tela pode ter mudado, ou a tecla sido apertada, enquanto a imagem vinha.
-      if (pedido(tecla) !== tipo || Date.now() < tecla.segura) continue;
-      const resposta = imagens.get(tipo);
+      if (tecla.item !== item || Date.now() < tecla.segura) continue;
+      const resposta = imagens.get(item);
       const png = resposta?.png;
       tecla.alvo = resposta?.alvo || null;
       if (!png) {
@@ -117,14 +60,26 @@ async function atualizar() {
   }
 }
 
+function redesenhar() {
+  arrumar(teclas, deck);
+  atualizar();
+}
+
+function configurar(context, param) {
+  const tecla = teclas.get(context);
+  if (!tecla || typeof param?.fixo !== 'string' || tecla.fixo === param.fixo) return;
+  tecla.fixo = param.fixo;
+  voltar(deck);
+  redesenhar();
+}
+
 $UD.connect('com.ulanzi.ulanzideck.folga');
 
 $UD.onAdd((jsn) => {
   const posicao = String(jsn.key || '0_0').split('_').map(Number);
   const fixo = typeof jsn.param?.fixo === 'string' ? jsn.param.fixo : '';
-  teclas.set(jsn.context, { tipo: jsn.uuid.split('.').pop(), ativa: true, ultima: '', pagina: 0, segura: 0, posicao, fixo });
-  arrumar();
-  atualizar();
+  teclas.set(jsn.context, { ativa: true, posicao, fixo, item: null, alvo: null, ultima: '', segura: 0 });
+  redesenhar();
 });
 
 // A escolha feita no inspetor chega por um destes dois eventos.
@@ -133,57 +88,44 @@ $UD.onParamFromPlugin((jsn) => configurar(jsn.context, jsn.param));
 
 $UD.onSetActive((jsn) => {
   const tecla = teclas.get(jsn.context);
-  if (tecla) { tecla.ativa = jsn.active !== false; tecla.ultima = ''; arrumar(); }
+  if (!tecla) return;
+  tecla.ativa = jsn.active !== false;
+  tecla.ultima = '';
+  redesenhar();
 });
 
 $UD.onClear((jsn) => {
   for (const item of jsn.param || []) teclas.delete(item.context);
-  arrumar();
+  redesenhar();
 });
 
 $UD.onRun(async (jsn) => {
   const tecla = teclas.get(jsn.context);
   if (!tecla) return;
-  const mostrar = (png, segundos) => {
-    $UD.setBaseDataIcon(jsn.context, png);
-    tecla.ultima = png;
-    tecla.segura = Date.now() + segundos * 1000;
-  };
+  deck.ultimoAperto = Date.now();
+  const acao = apertar(teclas, deck, jsn.context);
+  if (acao.tipo === 'redesenhar') return redesenhar();
+  if (acao.tipo === 'nada') return;
+
   let ok;
-  const tipo = efetivo(tecla);
-  if (tipo === 'deck') {
-    deck.ultimoAperto = Date.now();
-    const item = tecla.item;
-    if (item === 'voltar') return irPara('inicio');
-    if (item === 'mais') return irPara(deck.tela, deck.pagina + 1);
-    if (deck.tela === 'inicio' && TELAS[item]) return irPara(item);
-    if (item?.startsWith('app:')) {
-      if (!tecla.alvo) return;
-      // Segura já, para a atualização não trocar o app debaixo do dedo antes da confirmação.
-      tecla.segura = Date.now() + 90000;
-      ok = await pedir('POST', `/apertar?v=${encodeURIComponent('fechar:' + tecla.alvo)}`);
-      if (ok) mostrar(ok.png, ok.segundos); else tecla.segura = 0;
-    } else if (deck.tela === 'inicio' && item !== 'vazio') {
-      ok = await pedir('POST', item === 'painel' || EXTRAS.includes(item) ? '/painel' : `/apertar?v=${item}`);
-      if (ok?.png) mostrar(ok.png, ok.segundos);
-    } else return; // nos detalhes as teclas de leitura só mostram
-  } else if (tipo === 'painel') {
+  if (acao.tipo === 'painel') {
     ok = await pedir('POST', '/painel');
-  } else if (tipo === 'discos') {
-    // cada aperto mostra o disco seguinte; depois do último volta para todos
-    let pagina = tecla.pagina + 1;
-    ok = await pedir('GET', `/tecla?v=discos:${pagina}`);
-    const geral = await pedir('GET', '/tecla?v=discos');
-    if (ok && geral && ok.png === geral.png) pagina = 0;
-    if (ok) { tecla.pagina = pagina; mostrar(ok.png, pagina ? 10 : 0); }
   } else {
-    ok = await pedir('POST', `/apertar?v=${tipo}`);
-    if (ok) mostrar(ok.png, ok.segundos);
+    // Segura já, para a atualização não trocar o app debaixo do dedo antes da confirmação.
+    tecla.segura = Date.now() + 90000;
+    ok = await pedir('POST', `/apertar?v=${encodeURIComponent(acao.valor)}`);
+    if (ok) {
+      $UD.setBaseDataIcon(jsn.context, ok.png);
+      tecla.ultima = ok.png;
+      tecla.segura = Date.now() + ok.segundos * 1000;
+    } else tecla.segura = 0;
   }
-  if (!ok) $UD.toast('O Folga está fechado ou com a integração desligada.');
+  if (!ok) $UD.toast('O Folga está fechado, desatualizado ou com a integração desligada.');
 });
 
 setInterval(() => {
-  if (deck.tela !== 'inicio' && Date.now() - deck.ultimoAperto > VOLTA_SOZINHO) irPara('inicio');
-  else atualizar();
+  if (deck.tela && Date.now() - deck.ultimoAperto > VOLTA_SOZINHO) {
+    voltar(deck);
+    redesenhar();
+  } else atualizar();
 }, 2000);
