@@ -1,6 +1,6 @@
 {
-  "Version": "1.1.0",
-  "Author": "Folga",
+  "Version": "1.2.0",
+  "Author": "barretojr",
   "Name": "Folga",
   "Description": "Sensores do PC, memória e atalhos do Folga",
   "Icon": "assets/icon.png",
@@ -21,6 +21,20 @@
     "MinVersion": "2.1.4"
   },
   "Actions": [
+    {
+      "Name": "Painel Folga (use em várias teclas)",
+      "Icon": "assets/icon.png",
+      "state": 0,
+      "States": [
+        {
+          "Name": "Painel Folga",
+          "Image": "assets/icon.png"
+        }
+      ],
+      "Tooltip": "Preencha várias teclas: apertar CPU, GPU, RAM ou Discos abre o detalhe, com botão de voltar",
+      "UUID": "com.ulanzi.ulanzideck.folga.deck",
+      "SupportedInMultiActions": false
+    },
     {
       "Name": "CPU temperatura",
       "Icon": "assets/icon.png",
