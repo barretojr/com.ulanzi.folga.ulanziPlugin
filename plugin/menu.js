@@ -37,13 +37,13 @@ export function arrumar(teclas, deck) {
     for (const [context, t] of ativas) novos.set(context, t.fixo || livres[proximo++] || 'vazio');
   } else {
     const itens = DETALHES[deck.tela];
-    const outras = ativas.filter(([context]) => context !== deck.origem);
+    const [[canto], ...outras] = ativas;
     const paginar = itens.length > outras.length && outras.length > 1;
     const vagas = Math.max(1, outras.length - (paginar ? 1 : 0));
     if (deck.pagina * vagas >= itens.length) deck.pagina = 0;
     const lista = itens.slice(deck.pagina * vagas, (deck.pagina + 1) * vagas);
     outras.forEach(([context], i) => novos.set(context, paginar && i === outras.length - 1 ? 'mais' : lista[i] || 'vazio'));
-    novos.set(deck.origem, 'voltar');
+    novos.set(canto, 'voltar');
   }
 
   for (const [context, item] of novos) {

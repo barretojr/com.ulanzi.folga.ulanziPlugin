@@ -7,8 +7,8 @@ Há uma ação só, **Folga**. Arraste para quantas teclas quiser. Deixadas em *
 ordem de leitura: CPU, GPU, RAM, Discos, FPS, Rede, Limpar temporários, Fechar apps e Abrir o Folga. Sobrando teclas,
 ficam em branco. No painel abaixo do deck dá para fixar um item em uma tecla.
 
-Apertar **CPU, GPU, RAM, Discos ou Rede** (fixa ou automática) transforma todas as outras teclas no detalhe.
-A tecla apertada vira o voltar, e depois de 1 minuto sem apertar o deck volta sozinho.
+Apertar **CPU, GPU, RAM, Discos ou Rede** (fixa ou automática) transforma todas as teclas no detalhe.
+O voltar fica sempre na primeira tecla (em cima, à esquerda), e depois de 1 minuto sem apertar o deck volta sozinho.
 
 - Limpar temporários, Fechar apps, Testar a rede e fechar um app: aperte duas vezes.
 - Fechar apps: são os que você marca no Folga, em Ajustes.
