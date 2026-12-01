@@ -32,9 +32,9 @@ test('tecla fixa fica no item dela e as automáticas não o repetem', () => {
 test('apertar uma tecla fixa transforma as outras, inclusive as fixas, no detalhe', () => {
   const m = montar(8, { 2: 'cpu-temp', 5: 'painel' });
   assert.equal(tocar(m, 't2').tipo, 'redesenhar');
-  assert.deepEqual(itens(m.teclas), ['cpu-uso', 'cpu-temp', 'voltar', 'cpu-watts', 'cpu-mhz', 'fan', 'vazio', 'vazio']);
-  assert.equal(tocar(m, 't0').tipo, 'nada');
-  tocar(m, 't2');
+  assert.deepEqual(itens(m.teclas), ['voltar', 'cpu-uso', 'cpu-temp', 'cpu-watts', 'cpu-mhz', 'fan', 'vazio', 'vazio']);
+  assert.equal(tocar(m, 't2').tipo, 'nada');
+  tocar(m, 't0');
   assert.equal(m.teclas.get('t2').item, 'cpu-temp');
   assert.equal(m.teclas.get('t5').item, 'painel');
 });
@@ -42,11 +42,11 @@ test('apertar uma tecla fixa transforma as outras, inclusive as fixas, no detalh
 test('com poucas teclas o detalhe pagina', () => {
   const m = montar(4);
   tocar(m, 't2');
-  assert.deepEqual(itens(m.teclas), ['ram', 'reservada', 'voltar', 'mais']);
+  assert.deepEqual(itens(m.teclas), ['voltar', 'ram', 'reservada', 'mais']);
   tocar(m, 't3');
-  assert.deepEqual(itens(m.teclas), ['app:1', 'app:2', 'voltar', 'mais']);
+  assert.deepEqual(itens(m.teclas), ['voltar', 'app:1', 'app:2', 'mais']);
   for (let i = 0; i < Math.ceil(DETALHES.ram.length / 2) - 1; i++) tocar(m, 't3');
-  assert.deepEqual(itens(m.teclas), ['ram', 'reservada', 'voltar', 'mais']);
+  assert.deepEqual(itens(m.teclas), ['voltar', 'ram', 'reservada', 'mais']);
 });
 
 test('ações pedem ao Folga e leitura sem detalhe abre o app', () => {
